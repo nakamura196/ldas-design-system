@@ -24,7 +24,7 @@ LDAS 関連の Web アプリ・ポータル群（`kasane.ldas.jp` / `dataspace.l
 | 種別 | 内容 |
 |---|---|
 | デザイントークン | `styles.css`（Primary Blue `#0B8BEE` / Accent Yellow `#FFCD00`、青トーンスケール、light/dark のCSS変数、Noto Serif/Sans JP） |
-| `Footer` | 4列フッター（①タイトル+説明 ②③④ 任意のリンク列）+ 著作権表記 |
+| `Footer` | 4列フッター（①タイトル+説明 ②③④ 任意のリンク列）+ 著作権表記。`homeHref` を渡すとタイトルがリンクになる |
 | `Header` | スティッキーヘッダー（ブランド名 + ナビ + 右スロット） |
 | `ThemeToggle` | next-themes によるライト/ダーク切替 |
 | `LanguageSwitcher` | 言語切替（presentational・遷移はアプリの `onChange` に委譲） |
