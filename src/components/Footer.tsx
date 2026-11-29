@@ -17,6 +17,8 @@ export interface FooterColumn {
 export interface FooterProps {
   /** 1列目: サイト名 */
   title: string;
+  /** Column 1: where the site name links to (e.g. "/"). Without it the name is plain text. */
+  homeHref?: string;
   /** 1列目: 説明文 */
   description?: string;
   /** 2〜4列目: 見出し + リンク群（最大3列） */
@@ -27,6 +29,8 @@ export interface FooterProps {
   LinkComponent?: LinkLike;
   className?: string;
 }
+
+const titleLinkCls = "hover:text-[var(--ds-primary)] transition-colors";
 
 const linkCls =
   "text-[var(--ds-fg-muted)] hover:text-[var(--ds-primary)] transition-colors";
@@ -44,6 +48,7 @@ const mdColsClass: Record<number, string> = {
  *  リンク列数に応じてグリッドを 2〜4 列に動的調整し、横幅いっぱいに均等配置する。 */
 export function Footer({
   title,
+  homeHref,
   description,
   columns = [],
   copyright,
@@ -93,7 +98,19 @@ export function Footer({
               className="text-lg font-semibold text-[var(--ds-fg)]"
               style={{ fontFamily: "var(--ds-font-serif)" }}
             >
-              {title}
+              {homeHref ? (
+                LinkComponent ? (
+                  <LinkComponent href={homeHref} className={titleLinkCls}>
+                    {title}
+                  </LinkComponent>
+                ) : (
+                  <a href={homeHref} className={titleLinkCls}>
+                    {title}
+                  </a>
+                )
+              ) : (
+                title
+              )}
             </p>
             {description ? (
               <p className="mt-3 text-sm leading-relaxed text-[var(--ds-fg-muted)]">
