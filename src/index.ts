@@ -11,7 +11,22 @@ export { LanguageSwitcher } from "./components/LanguageSwitcher";
 export type { LanguageSwitcherProps, LocaleOption } from "./components/LanguageSwitcher";
 
 export { News } from "./components/News";
-export type { NewsProps, NewsItem } from "./components/News";
+export type { NewsProps } from "./components/News";
+
+export { NewsList } from "./components/NewsList";
+export type { NewsListProps, NewsItem } from "./components/NewsList";
+
+export { NewsArticle } from "./components/NewsArticle";
+export type { NewsArticleProps } from "./components/NewsArticle";
+
+export { PageContainer, PAGE_FRAME } from "./components/PageContainer";
+export type { PageContainerProps } from "./components/PageContainer";
+
+export { PageToc } from "./components/PageToc";
+export type { PageTocProps } from "./components/PageToc";
+
+export { PageTitle } from "./components/PageTitle";
+export type { PageTitleProps, PageLinkTarget } from "./components/PageTitle";
 
 export { SectionHeading } from "./components/SectionHeading";
 export type { SectionHeadingProps } from "./components/SectionHeading";

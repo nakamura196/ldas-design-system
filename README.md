@@ -28,7 +28,12 @@ LDAS 関連の Web アプリ・ポータル群（`kasane.ldas.jp` / `dataspace.l
 | `Header` | スティッキーヘッダー（ブランド名 + ナビ + 右スロット） |
 | `ThemeToggle` | next-themes によるライト/ダーク切替 |
 | `LanguageSwitcher` | 言語切替（presentational・遷移はアプリの `onChange` に委譲） |
-| `News` | お知らせ一覧（日付 + 見出し） |
+| `News` | トップページのお知らせ節（`SectionHeading` + `NewsList`） |
+| `NewsList` | お知らせの一覧（日付 + 題の 1 行ずつ、見出しなし）。`/news` のページ用 |
+| `NewsArticle` | お知らせ 1 件のページ本体（一覧へ戻る・日付・題・本文・前後のお知らせ） |
+| `PageContainer` | ページ本体の外枠。`wide`（一覧）と `text`（読むページ、768px、右に目次・左にメニュー可） |
+| `PageToc` | 「このページの内容」。本文の h2 を拾う（`PageContainer` の `text` が自動で置く） |
+| `PageTitle` | ページの題（明朝の h1 + 説明 1 行、日付・戻るリンクも可） |
 
 設計方針: **props ベースの presentational コンポーネント**。内部で `next-intl` / `next` に
 依存しないため、Next 15/16・next-intl 4.x のバージョン差を吸収できる。翻訳済み文字列や
