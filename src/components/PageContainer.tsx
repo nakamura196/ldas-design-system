@@ -12,7 +12,8 @@ import { PageToc } from "./PageToc";
 // Pages that use the whole screen (viewers, editors, search results) do not use this.
 // The background is left to the app's page shell.
 
-export const PAGE_FRAME = "container mx-auto px-4";
+import { PAGE_FRAME } from "./frame";
+export { PAGE_FRAME };
 
 export interface PageContainerProps {
   width?: "wide" | "text";
