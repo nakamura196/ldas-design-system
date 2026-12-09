@@ -33,10 +33,13 @@
   --ds-surface: #f7f9fb;
   --ds-surface-2: #eef2f7;
   --ds-border: #e2e8f0;
+  --ds-band: #eef2f7; /* 紹介・案内の頁で白と交互に置く帯(design-guidelines.md 1d) */
+  --ds-title-band: var(--ds-blue-900); /* 濃青のタイトル帯。白字 11:1 以上、黄の罫 8.06:1 */
   --ds-fg: #1a1a1a;
   --ds-fg-muted: #51607a;
-  --ds-primary: var(--ds-blue);
-  --ds-primary-hover: #096fbe;
+  /* 白字を載せる地・白地の上の文字は blue-700 以上(blue-600 と白は 3.53:1 で 4.5:1 未満) */
+  --ds-primary: var(--ds-blue-700);
+  --ds-primary-hover: var(--ds-blue-800);
   --ds-primary-fg: #ffffff;
   --ds-accent: var(--ds-yellow);
   --ds-ring: #3ca2f1;
@@ -57,6 +60,8 @@
   --ds-surface: #021c30;
   --ds-surface-2: #032a47;
   --ds-border: #04385f;
+  --ds-band: #021c30;
+  --ds-title-band: #011322;
   --ds-fg: #e7f3fd;
   --ds-fg-muted: #9dd1f8;
   --ds-primary: #3ca2f1;

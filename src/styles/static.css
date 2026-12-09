@@ -24,6 +24,9 @@
  *                .ds-btn--sm .ds-btn--lg
  *   カード     : .ds-card .ds-card__title
  *   見出し     : .ds-h1 .ds-h2 .ds-lead
+ *   メリハリ   : .ds-band .ds-title-band .ds-page-title .ds-page-meta
+ *                .ds-section-title .ds-block .ds-block-title .ds-count
+ *                .ds-subhead .ds-summary(design-guidelines.md 1d)
  *   テーブル   : .ds-table-wrap + 内部の jQuery DataTables のテーマ上書き
  *
  * カラーモード:
@@ -46,6 +49,8 @@
     --ds-surface: #021c30;
     --ds-surface-2: #032a47;
     --ds-border: #04385f;
+    --ds-band: #021c30;
+    --ds-title-band: #011322;
     --ds-fg: #e7f3fd;
     --ds-fg-muted: #9dd1f8;
     --ds-primary: #3ca2f1;
@@ -424,6 +429,134 @@ code {
 .ds-btn--lg {
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
+}
+
+/* --- メリハリ(design-guidelines.md 1d) ---------------------------------
+ * 決まり 1: 地を交互にし、ベタ塗りは 1 か所だけ   → .ds-band .ds-title-band
+ * 決まり 2: 見出しは 3 段だけ(英語の見出し語は作らない)
+ *           → .ds-page-title(+ .ds-page-meta) / .ds-section-title か .ds-block-title / .ds-subhead
+ * 決まり 3: 箱を重ねない                         → .ds-block(罫で区切る) .ds-summary(枠なし)
+ * 既存の .ds-h1 / .ds-h2 はそのまま残す。新しく作る頁ではこちらを使う。
+ */
+
+.ds-band {
+  background: var(--ds-band);
+}
+
+/* タイトル帯: 濃青のベタ。白字は 11:1 以上、黄の罫は 8.06:1 */
+.ds-title-band {
+  background: var(--ds-title-band);
+  color: #ffffff;
+  padding: 2rem 0 1.5rem;
+}
+
+.ds-page-title {
+  font-family: var(--ds-font-serif);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+/* 題の下の短い罫。白地では青、タイトル帯の中では黄(黄は白地で 1.5:1 しかないため) */
+.ds-page-title::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  background: var(--ds-primary);
+}
+.ds-title-band .ds-page-title::after {
+  background: var(--ds-yellow);
+}
+
+/* 題の下の書誌の 1 行(資料 ID・種類など)。英語の見出し語の代わり */
+.ds-page-meta {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ds-fg-muted);
+}
+.ds-title-band .ds-page-meta {
+  color: var(--ds-blue-100);
+}
+.ds-page-meta code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+/* 節の題(紹介・案内の頁)。左の青い縦線は SectionHeading と同じ */
+.ds-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--ds-font-serif);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 1rem;
+}
+.ds-section-title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 4px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: var(--ds-primary);
+}
+
+/* 区画(詳細頁): 枠で囲まず、上の 1px の青い罫で区切る */
+.ds-block {
+  border-top: 1px solid var(--ds-primary);
+  padding-top: 1rem;
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+.ds-block-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--ds-font-serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+/* 区画の題の右端の件数 */
+.ds-count {
+  margin-left: auto;
+  font-family: var(--ds-font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ds-fg-muted);
+}
+
+.ds-subhead {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ds-primary);
+  margin: 1.25rem 0 0.5rem;
+}
+
+/* 頁の要約(2〜4 項目)。枠を付けず、地の色だけで示す */
+.ds-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 2px;
+  margin: 1.5rem 0 0;
+}
+.ds-summary > div {
+  background: var(--ds-band);
+  padding: 0.625rem 0.875rem;
+}
+.ds-summary dt {
+  font-size: 0.75rem;
+  color: var(--ds-fg-muted);
+}
+.ds-summary dd {
+  margin: 0.125rem 0 0;
+  font-weight: 700;
 }
 
 /* --- カード ------------------------------------------------------------- */

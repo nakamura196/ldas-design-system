@@ -30,8 +30,8 @@
         --fg-muted: #51607a;
         --header-bg: var(--ds-blue-800);
         --band-bg: var(--ds-blue-900);
-        --primary: var(--ds-blue-600);
-        --primary-hover: var(--ds-blue-700);
+        --primary: var(--ds-blue-700);
+        --primary-hover: var(--ds-blue-800);
         --link: var(--ds-blue-700);
         --accent-yellow: var(--ds-yellow);
         --ok: #047857;
@@ -640,6 +640,237 @@
         font-size: 12px;
         padding: 18px 24px;
       }
+      /* ===== メリハリ（案）: design-guidelines.md 1d の見本 ===== */
+      .em-compare {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      @media (max-width: 900px) {
+        .em-compare {
+          grid-template-columns: 1fr;
+        }
+      }
+      .em-label {
+        font-weight: 700;
+        color: var(--fg);
+      }
+      .em-page {
+        --em-page: #ffffff;
+        --em-band: #eef2f7;
+        --em-rule: var(--ds-blue-700);
+        --em-sub: var(--ds-blue-700);
+        background: var(--em-page);
+        color: var(--fg);
+        font-size: 15px;
+      }
+      html.dark .em-page {
+        --em-page: #010e18;
+        --em-band: #021c30;
+        --em-rule: #3ca2f1;
+        --em-sub: #6db9f5;
+      }
+      .em-serif {
+        font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      }
+      /* 案の主ボタン: 白字を載せる地は blue-700 以上 */
+      .ds-btn-proposal {
+        background: var(--ds-blue-700);
+        color: #ffffff;
+      }
+      .ds-btn-proposal:hover {
+        background: var(--ds-blue-800);
+      }
+      html.dark .ds-btn-proposal {
+        background: #3ca2f1;
+        color: #010e18;
+      }
+      /* 頁の題（タイトル帯の中） */
+      .em-titleband {
+        background: var(--ds-blue-900);
+        color: #ffffff;
+        padding: 28px 24px 22px;
+      }
+      html.dark .em-titleband {
+        background: #011322;
+      }
+      .ds-page-title {
+        margin: 0;
+        font-size: clamp(28px, 2.6vw, 40px);
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .ds-page-title::after {
+        content: "";
+        display: block;
+        width: 64px;
+        height: 3px;
+        margin-top: 12px;
+        background: var(--ds-yellow);
+      }
+      .ds-page-meta {
+        margin: 12px 0 0;
+        font-size: 13px;
+        color: #cee8fc;
+      }
+      .ds-page-meta code {
+        font-family: var(--font-mono);
+        color: #ffffff;
+      }
+      .em-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 18px 24px 0;
+      }
+      /* 頁の要約: 枠なし、地の色だけ */
+      .ds-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px;
+        margin: 18px 24px 0;
+        background: var(--em-page);
+      }
+      .ds-summary > div {
+        background: var(--em-band);
+        padding: 10px 14px;
+      }
+      .ds-summary dt {
+        font-size: 12px;
+        color: var(--fg-muted);
+      }
+      .ds-summary dd {
+        margin: 2px 0 0;
+        font-weight: 700;
+      }
+      /* 罫で区切る区画 */
+      .ds-block {
+        border-top: 1px solid var(--em-rule);
+        margin: 40px 24px 0;
+        padding-top: 14px;
+      }
+      .ds-block:last-child {
+        padding-bottom: 28px;
+      }
+      .ds-block-title {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin: 0 0 12px;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .ds-count {
+        margin-left: auto;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--fg-muted);
+      }
+      .ds-subhead {
+        margin: 16px 0 6px;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--em-sub);
+      }
+      .em-kv {
+        display: grid;
+        grid-template-columns: 8em 1fr;
+        margin: 0;
+      }
+      .em-kv dt,
+      .em-kv dd {
+        margin: 0;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .em-kv dt {
+        color: var(--fg-muted);
+      }
+      /* 紹介の頁の帯 */
+      .ds-band {
+        background: var(--em-band);
+      }
+      .em-sec {
+        padding: 28px 24px;
+      }
+      .ds-section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 10px;
+        font-size: clamp(24px, 2.2vw, 32px);
+        font-weight: 700;
+      }
+      .ds-section-title::before {
+        content: "";
+        width: 4px;
+        height: 1.1em;
+        border-radius: 2px;
+        background: var(--ds-blue-600);
+      }
+      .em-entries {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .em-entry {
+        display: block;
+        background: var(--em-page);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--ds-blue-700);
+        padding: 12px 14px;
+        color: var(--fg);
+      }
+      .em-entry:hover {
+        border-color: var(--ds-blue-700);
+        text-decoration: none;
+      }
+      .em-entry strong {
+        display: block;
+        color: var(--link);
+      }
+      /* 「今」の側の再現用 */
+      .em-now {
+        background: var(--bg);
+        padding: 20px;
+        font-size: 15px;
+      }
+      .em-now h1 {
+        margin: 0 0 4px;
+        font-size: 26px;
+      }
+      .em-now .em-eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        color: var(--ds-blue-600);
+        font-weight: 700;
+      }
+      .em-now .em-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px;
+        margin-top: 12px;
+      }
+      .em-now .em-card .em-card {
+        background: var(--bg);
+      }
+      .em-now h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      .em-now h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+      .em-now h4 {
+        margin: 8px 0 4px;
+        font-size: 14px;
+        color: var(--fg-muted);
+      }
+
       .site-footer__inner {
         max-width: 1280px;
         margin: 0 auto;
@@ -691,6 +922,7 @@
         <a href="#comp-kv">メタデータ一覧表</a>
 
         <div class="toc__group">画面パターン (Patterns)</div>
+        <a href="#pat-emphasis">メリハリ（試行中）</a>
         <a href="#pat-search">検索・データカタログ</a>
         <a href="#pat-admin">管理画面（左サイドバー）</a>
         <a href="#pat-news">お知らせ一覧</a>
@@ -989,6 +1221,137 @@
                   <td>教育・研究利用（学校プラン または 東大・*.ac.jp 所属証明）</td>
                 </tr>
               </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PATTERN (PROPOSAL): EMPHASIS RULES — design-guidelines.md 1d -->
+        <section class="doc-section" id="pat-emphasis">
+          <div class="doc-section__head">
+            <h2>メリハリ（試行中）</h2>
+            <span class="doc-section__tag">Proposal / design-guidelines.md 1d</span>
+          </div>
+          <p class="doc-lead">
+            指針 1d の 3 つの決まり（地を交互に・見出しは 3 段・箱を重ねない）を、今の作りと左右に並べた見本です。配布する CSS では <code>.ds-band</code> <code>.ds-page-title</code> <code>.ds-block</code> などの名前で使えます（v0.7.0）。
+          </p>
+
+          <!-- 1. 主ボタン -->
+          <h3 style="font-size:15px;margin:20px 0 8px;">1. 主ボタンの地の色</h3>
+          <div class="em-compare">
+            <div class="preview-box">
+              <div class="preview-box__bar"><span class="em-label">v0.6 まで</span><span>白字 / #0b8bee = 3.53:1（4.5:1 未満）</span></div>
+              <div class="preview-box__body" style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn--primary" style="background:#0b8bee;color:#fff;">検索する</button>
+                <button type="button" class="btn btn--secondary">条件を確認</button>
+              </div>
+            </div>
+            <div class="preview-box">
+              <div class="preview-box__bar"><span class="em-label">v0.7.0</span><span>白字 / #096fbe = 5.21:1</span></div>
+              <div class="preview-box__body" style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn ds-btn-proposal">検索する</button>
+                <button type="button" class="btn btn--secondary">条件を確認</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 詳細頁 -->
+          <h3 style="font-size:15px;margin:20px 0 8px;">2. 詳細頁の骨組み（見出し 3 段・箱を重ねない・英語の見出し語なし）</h3>
+          <div class="em-compare">
+            <div class="preview-box">
+              <div class="preview-box__bar"><span class="em-label">今（ありがちな作り）</span><span>英語の見出し語・箱の中に箱・見出し 4 段</span></div>
+              <div class="em-now">
+                <div class="em-eyebrow">MANUSCRIPT · GENJI/0001</div>
+                <h1>源氏物語 桐壺</h1>
+                <button type="button" class="btn btn--primary" style="margin-top:8px;">画像を開く</button>
+                <button type="button" class="btn btn--primary" style="margin-top:8px;">IIIF マニフェスト</button>
+                <div class="em-card">
+                  <h2>書誌情報</h2>
+                  <div class="em-card">
+                    <h3>形態</h3>
+                    <h4>装訂</h4>
+                    <div>列帖装</div>
+                    <h4>寸法</h4>
+                    <div>23.5 × 16.8 cm</div>
+                  </div>
+                  <div class="em-card">
+                    <h3>伝来</h3>
+                    <div>旧蔵者の印記あり</div>
+                  </div>
+                </div>
+                <div class="em-card">
+                  <h2>関連資料</h2>
+                  <div class="em-card">若紫（genji/0005）</div>
+                  <div class="em-card">夕顔（genji/0004）</div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-box">
+              <div class="preview-box__bar"><span class="em-label">案</span><span>題 → 区画（罫） → 小見出し</span></div>
+              <div class="em-page">
+                <div class="em-titleband">
+                  <h1 class="ds-page-title em-serif">源氏物語 桐壺</h1>
+                  <p class="ds-page-meta">資料 ID: <code>genji/0001</code> ・ 写本 ・ 1 冊</p>
+                </div>
+                <div class="em-actions">
+                  <button type="button" class="btn ds-btn-proposal">画像を開く</button>
+                  <button type="button" class="btn btn--secondary">IIIF マニフェスト</button>
+                </div>
+                <dl class="ds-summary">
+                  <div><dt>時代</dt><dd>室町時代</dd></div>
+                  <div><dt>画像</dt><dd>54 コマ</dd></div>
+                  <div><dt>利用条件</dt><dd>CC BY 4.0</dd></div>
+                </dl>
+                <section class="ds-block">
+                  <h2 class="ds-block-title em-serif">書誌</h2>
+                  <h3 class="ds-subhead">形態</h3>
+                  <dl class="em-kv">
+                    <dt>装訂</dt><dd>列帖装</dd>
+                    <dt>寸法</dt><dd>23.5 × 16.8 cm</dd>
+                  </dl>
+                  <h3 class="ds-subhead">伝来</h3>
+                  <p style="margin:0;">旧蔵者の印記あり</p>
+                </section>
+                <section class="ds-block">
+                  <h2 class="ds-block-title em-serif">関連資料<span class="ds-count">2 件</span></h2>
+                  <dl class="em-kv">
+                    <dt><a href="#pat-emphasis">若紫</a></dt><dd><code>genji/0005</code></dd>
+                    <dt><a href="#pat-emphasis">夕顔</a></dt><dd><code>genji/0004</code></dd>
+                  </dl>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 紹介の頁 -->
+          <h3 style="font-size:15px;margin:20px 0 8px;">3. 紹介の頁（白と帯を交互に）</h3>
+          <div class="em-compare">
+            <div class="preview-box">
+              <div class="preview-box__bar"><span class="em-label">今（ありがちな作り）</span><span>同じ地に白い箱が並ぶ</span></div>
+              <div class="em-now">
+                <div class="em-card"><h2>このサイトについて</h2><div>古典籍の画像と本文を公開しています。</div></div>
+                <div class="em-card"><h2>収録資料</h2><div>写本 120 点、版本 45 点。</div></div>
+                <div class="em-card"><h2>お知らせ</h2><div>2026-12-01 画像を 30 点追加しました。</div></div>
+              </div>
+            </div>
+            <div class="preview-box">
+              <div class="preview-box__bar"><span class="em-label">案</span><span>白 → 帯 #eef2f7 → 白。箱は押せるものだけ</span></div>
+              <div class="em-page">
+                <section class="em-sec">
+                  <h2 class="ds-section-title em-serif">このサイトについて</h2>
+                  <p style="margin:0;">古典籍の画像と本文を公開しています。</p>
+                </section>
+                <section class="em-sec ds-band">
+                  <h2 class="ds-section-title em-serif">収録資料</h2>
+                  <div class="em-entries">
+                    <a class="em-entry" href="#pat-emphasis"><strong>写本</strong>120 点</a>
+                    <a class="em-entry" href="#pat-emphasis"><strong>版本</strong>45 点</a>
+                  </div>
+                </section>
+                <section class="em-sec">
+                  <h2 class="ds-section-title em-serif">お知らせ</h2>
+                  <p style="margin:0;">2026-12-01　画像を 30 点追加しました。</p>
+                </section>
+              </div>
             </div>
           </div>
         </section>

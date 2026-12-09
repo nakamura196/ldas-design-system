@@ -28,6 +28,15 @@ export type { PageTocProps } from "./components/PageToc";
 export { PageTitle } from "./components/PageTitle";
 export type { PageTitleProps, PageLinkTarget } from "./components/PageTitle";
 
+export { Band, TitleBand } from "./components/Band";
+export type { BandProps } from "./components/Band";
+
+export { Block, Subhead } from "./components/Block";
+export type { BlockProps, SubheadProps } from "./components/Block";
+
+export { Summary } from "./components/Summary";
+export type { SummaryProps, SummaryItem } from "./components/Summary";
+
 export { SectionHeading } from "./components/SectionHeading";
 export type { SectionHeadingProps } from "./components/SectionHeading";
 
