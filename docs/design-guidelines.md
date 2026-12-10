@@ -95,7 +95,7 @@ v0.7.0 で、`static.css`（Astro など素の HTML の頁）と React の部品
 | `.ds-title-band` | `<TitleBand>` | 濃青のタイトル帯（色は `--ds-title-band`）。中の題の罫は黄になる | `.tb-band--brand` |
 | `.ds-section-title` | `<SectionHeading>` | 節の題（紹介・案内の頁） | `.tb-section-title` |
 | `.ds-page-title` `.ds-page-meta` | `<PageTitle meta>` | 頁の題と、その下の書誌の 1 行（決まり 2） | `.tb-page-title` `.tb-page-meta`（`.tb-eyebrow` は作らない） |
-| `.ds-block` `.ds-block-title` `.ds-count` | `<Block title count>` | 罫で区切る区画と、その題・件数（決まり 2・3） | `.tb-block` `.tb-block-title` `.tb-count` |
+| `.ds-block` `.ds-block-head` `.ds-block-title` `.ds-count` | `<Block title count>` | 罫で区切る区画と、その題・件数（決まり 2・3）。件数は見出しの外に置き、題と件数を `.ds-block-head` で包む（v0.7.1） | `.tb-block` `.tb-block-title` `.tb-count` |
 | `.ds-subhead` | `<Subhead>` | 小見出し（決まり 2） | `.tb-subhead` |
 | `.ds-summary` | `<Summary items>` | 頁の要約（決まり 3） | `.tb-summary` |
 

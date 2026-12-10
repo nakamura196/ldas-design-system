@@ -25,7 +25,7 @@
  *   カード     : .ds-card .ds-card__title
  *   見出し     : .ds-h1 .ds-h2 .ds-lead
  *   メリハリ   : .ds-band .ds-title-band .ds-page-title .ds-page-meta
- *                .ds-section-title .ds-block .ds-block-title .ds-count
+ *                .ds-section-title .ds-block .ds-block-head .ds-block-title .ds-count
  *                .ds-subhead .ds-summary(design-guidelines.md 1d)
  *   テーブル   : .ds-table-wrap + 内部の jQuery DataTables のテーマ上書き
  *
@@ -521,6 +521,20 @@ code {
   font-weight: 700;
   line-height: 1.3;
   margin: 0 0 0.75rem;
+}
+/* 題と件数を横に並べる入れ物。件数は見出しの外に置く。
+ * 見出しの中に入れると、目次や読み上げで「関連資料2 件」と題に続けて読まれるため
+ * (React の <Block count> と同じ形)。
+ *   <div class="ds-block-head"><h2 class="ds-block-title">関連資料</h2><span class="ds-count">2 件</span></div>
+ */
+.ds-block-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+.ds-block-head > .ds-block-title {
+  margin: 0;
 }
 /* 区画の題の右端の件数 */
 .ds-count {
