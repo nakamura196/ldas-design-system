@@ -761,6 +761,15 @@
         font-size: 22px;
         font-weight: 700;
       }
+      .ds-block-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin: 0 0 12px;
+      }
+      .ds-block-head > .ds-block-title {
+        margin: 0;
+      }
       .ds-count {
         margin-left: auto;
         font-family: var(--font-sans);
@@ -1312,7 +1321,7 @@
                   <p style="margin:0;">旧蔵者の印記あり</p>
                 </section>
                 <section class="ds-block">
-                  <h2 class="ds-block-title em-serif">関連資料<span class="ds-count">2 件</span></h2>
+                  <div class="ds-block-head"><h2 class="ds-block-title em-serif">関連資料</h2><span class="ds-count">2 件</span></div>
                   <dl class="em-kv">
                     <dt><a href="#pat-emphasis">若紫</a></dt><dd><code>genji/0005</code></dd>
                     <dt><a href="#pat-emphasis">夕顔</a></dt><dd><code>genji/0004</code></dd>
