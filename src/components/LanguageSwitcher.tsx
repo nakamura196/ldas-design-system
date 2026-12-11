@@ -31,7 +31,7 @@ export function LanguageSwitcher({
         aria-label={label}
         value={current}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none rounded-md border border-[var(--ds-border)] bg-[var(--ds-bg)] py-1 pl-7 pr-7 text-sm text-[var(--ds-fg)] transition-colors hover:border-[var(--ds-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ds-ring)]"
+        className="appearance-none rounded-md border border-[var(--ds-border-strong)] bg-[var(--ds-bg)] py-1 pl-7 pr-7 text-sm text-[var(--ds-fg)] transition-colors hover:border-[var(--ds-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ds-ring)]"
       >
         {locales.map((l) => (
           <option key={l.code} value={l.code}>

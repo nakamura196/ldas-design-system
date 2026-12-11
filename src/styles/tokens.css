@@ -28,11 +28,31 @@
   --ds-blue-900: #04385f;
   --ds-blue-950: #021c30;
 
+  /* Neutral (blue-grey) scale. Used for text, lines and surfaces of app screens
+   * (archivebase's .ds-look copies these values).
+   * Text: 500 or darker (500 = 4.81:1 on gray-100, 5.41:1 on white).
+   * 400 is for lines and icons only (3.30:1 on gray-100, 3.70:1 on white,
+   * WCAG 1.4.11); never for text. Checked by `npm run check:contrast`. */
+  --ds-gray-50: #f7f9fb;
+  --ds-gray-100: #eef2f7;
+  --ds-gray-200: #e2e8f0;
+  --ds-gray-300: #cbd5e1;
+  --ds-gray-400: #788699;
+  --ds-gray-500: #5d6b80;
+  --ds-gray-600: #51607a;
+  --ds-gray-700: #3a4656;
+  --ds-gray-800: #1e2a3b;
+  --ds-gray-900: #182026;
+  --ds-gray-950: #0b1220;
+
   /* --- semantic (light) --- */
   --ds-bg: #ffffff;
   --ds-surface: #f7f9fb;
   --ds-surface-2: #eef2f7;
-  --ds-border: #e2e8f0;
+  --ds-border: #e2e8f0; /* dividers between blocks: decoration, no contrast minimum */
+  /* boundary of a form control (input, select, secondary button): 3:1 or more
+   * against the ground (WCAG 1.4.11) */
+  --ds-border-strong: var(--ds-gray-400);
   --ds-band: #eef2f7; /* 紹介・案内の頁で白と交互に置く帯(design-guidelines.md 1d) */
   --ds-title-band: var(--ds-blue-900); /* 濃青のタイトル帯。白字 11:1 以上、黄の罫 8.06:1 */
   --ds-fg: #1a1a1a;
@@ -42,7 +62,8 @@
   --ds-primary-hover: var(--ds-blue-800);
   --ds-primary-fg: #ffffff;
   --ds-accent: var(--ds-yellow);
-  --ds-ring: #3ca2f1;
+  /* focus ring: 3:1 or more against the ground (WCAG 1.4.11). blue-500 was 2.75:1 on white */
+  --ds-ring: var(--ds-blue-700);
 
   /* --- typography --- */
   /* アプリが next/font で Noto を読み込み、これらを上書きするのを推奨 */
@@ -60,6 +81,7 @@
   --ds-surface: #021c30;
   --ds-surface-2: #032a47;
   --ds-border: #04385f;
+  --ds-border-strong: #4f81ab;
   --ds-band: #021c30;
   --ds-title-band: #011322;
   --ds-fg: #e7f3fd;
