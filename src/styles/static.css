@@ -49,6 +49,7 @@
     --ds-surface: #021c30;
     --ds-surface-2: #032a47;
     --ds-border: #04385f;
+    --ds-border-strong: #4f81ab;
     --ds-band: #021c30;
     --ds-title-band: #011322;
     --ds-fg: #e7f3fd;
@@ -363,19 +364,20 @@ code {
   font-family: inherit;
   color: var(--ds-fg);
   background: var(--ds-bg);
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-border-strong);
   border-radius: var(--ds-radius);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .ds-input:focus {
   outline: none;
-  border-color: var(--ds-primary);
-  box-shadow: 0 0 0 3px rgba(60, 162, 241, 0.25);
+  border-color: var(--ds-ring);
+  box-shadow: 0 0 0 2px var(--ds-ring);
 }
+/* full colour: with opacity 0.7 the placeholder fell to about 3.3:1 */
 .ds-input::placeholder {
   color: var(--ds-fg-muted);
-  opacity: 0.7;
+  opacity: 1;
 }
 
 /* --- ボタン(React Button.tsx と同等) ----------------------------------- */
@@ -403,7 +405,7 @@ code {
 }
 .ds-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(60, 162, 241, 0.4);
+  box-shadow: 0 0 0 2px var(--ds-bg), 0 0 0 4px var(--ds-ring);
 }
 .ds-btn:disabled,
 .ds-btn[aria-disabled="true"] {
@@ -414,7 +416,7 @@ code {
 .ds-btn--secondary {
   color: var(--ds-fg);
   background: var(--ds-surface);
-  border-color: var(--ds-border);
+  border-color: var(--ds-border-strong);
 }
 .ds-btn--secondary:hover {
   background: var(--ds-surface);
@@ -641,7 +643,7 @@ code {
   padding: 0.375rem 0.625rem;
   background: var(--ds-bg);
   color: var(--ds-fg);
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-border-strong);
   border-radius: var(--ds-radius);
   font-family: inherit;
   font-size: 0.875rem;
@@ -649,8 +651,8 @@ code {
 .ds-table-wrap .dataTables_wrapper .dataTables_filter input:focus,
 .ds-table-wrap .dataTables_wrapper .dataTables_length select:focus {
   outline: none;
-  border-color: var(--ds-primary);
-  box-shadow: 0 0 0 3px rgba(60, 162, 241, 0.25);
+  border-color: var(--ds-ring);
+  box-shadow: 0 0 0 2px var(--ds-ring);
 }
 
 /* 件数表示 */

@@ -15,7 +15,7 @@ const sizes: Record<ButtonSize, string> = {
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-[var(--ds-primary)] text-[var(--ds-primary-fg)] hover:bg-[var(--ds-primary-hover)]",
   secondary:
-    "border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[var(--ds-fg)] hover:border-[var(--ds-primary)]",
+    "border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-[var(--ds-fg)] hover:border-[var(--ds-primary)]",
 };
 
 /** variant/size から DS ボタンのクラス文字列を生成（<a>/Link にも流用可）。 */
