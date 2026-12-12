@@ -380,6 +380,20 @@ code {
   opacity: 1;
 }
 
+/* Select boxes: draw the arrow ourselves. The browser's own arrow ignores the padding and sits against
+ * the right edge. #788699 is --ds-gray-400 (a data URL cannot read a custom property); it keeps 3:1 or
+ * more on both the light and the dark background.
+ * An app that overrides this must set background-color, not background, or the arrow disappears. */
+select.ds-input:not([multiple], [size]),
+.ds-table-wrap .dataTables_wrapper .dataTables_length select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23788699' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.75rem;
+}
+
 /* --- ボタン(React Button.tsx と同等) ----------------------------------- */
 
 .ds-btn {
@@ -640,14 +654,16 @@ code {
 .ds-table-wrap .dataTables_wrapper .dataTables_filter input,
 .ds-table-wrap .dataTables_wrapper .dataTables_length select {
   margin-left: 0.5rem;
-  padding: 0.375rem 0.625rem;
-  background: var(--ds-bg);
+  padding-block: 0.375rem;
+  padding-left: 0.625rem;
+  background-color: var(--ds-bg);
   color: var(--ds-fg);
   border: 1px solid var(--ds-border-strong);
   border-radius: var(--ds-radius);
   font-family: inherit;
   font-size: 0.875rem;
 }
+.ds-table-wrap .dataTables_wrapper .dataTables_filter input { padding-right: 0.625rem; }
 .ds-table-wrap .dataTables_wrapper .dataTables_filter input:focus,
 .ds-table-wrap .dataTables_wrapper .dataTables_length select:focus {
   outline: none;
